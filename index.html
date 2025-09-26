@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demir Sevdalısı | Online Fitness Koçluk</title>
+    <style>
+      :root {
+        --primary: #e74c3c; /* kırmızı */
+        --secondary: #2c3e50; /* koyu lacivert */
+        --dark: #111; /* siyah ton */
+        --light: #f4f4f4; /* açık gri */
+        --accent: #8e44ad; /* morumsu vurgu */
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #1a1a1a;
+        color: #ddd;
+        line-height: 1.6;
+      }
+
+      header {
+        background: linear-gradient(135deg, var(--dark), var(--secondary));
+        color: white;
+        padding: 1rem;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+      }
+
+      .logo span {
+        color: var(--primary);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 1.5rem;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: var(--primary);
+      }
+
+      /* HERO (video banner) */
+      .hero {
+        position: relative;
+        height: 50vh; /* banner yüksekliği */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+        color: white;
+        margin-top: 70px; /* header boşluğu */
+      }
+
+      .bg-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        filter: brightness(0.4);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+      }
+
+      .btn {
+        display: inline-block;
+        background: var(--primary);
+        color: white;
+        padding: 0.8rem 1.8rem;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s;
+      }
+
+      .btn:hover {
+        background: #c0392b;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      .services {
+        padding: 5rem 2rem;
+        background: #222;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .section-title p {
+        color: #aaa;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .service-card {
+        background: #333;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .service-img {
+        height: 200px;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .service-content {
+        padding: 1.5rem;
+      }
+
+      .service-content h3 {
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .blog {
+        padding: 5rem 2rem;
+        background: #1e1e1e;
+      }
+
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .blog-card {
+        background: #2a2a2a;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .blog-img {
+        height: 200px;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .blog-content {
+        padding: 1.5rem;
+      }
+
+      .blog-content h3 {
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .blog-meta {
+        color: #888;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .read-more {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .cta {
+        padding: 5rem 2rem;
+        background: linear-gradient(135deg, var(--secondary), var(--dark));
+        color: white;
+        text-align: center;
+      }
+
+      .cta h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .cta p {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        font-size: 1.1rem;
+      }
+
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 3rem 2rem;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        text-align: left;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 1.5rem;
+        font-size: 1.2rem;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        color: #bbb;
+        margin-bottom: 0.5rem;
+        display: block;
+        text-decoration: none;
+      }
+
+      .footer-section a:hover {
+        color: var(--primary);
+      }
+
+      .social-links a {
+        display: inline-block;
+        margin-right: 1rem;
+        font-size: 1.2rem;
+      }
+
+      .copyright {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 1px solid #444;
+        text-align: center;
+      }
+
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav ul {
+          margin-top: 1rem;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-content">
+        <div class="logo">Demir <span>Sevdalısı</span></div>
+        <nav>
+          <ul>
+            <li><a href="#anasayfa">Anasayfa</a></li>
+            <li><a href="#hizmetler">Hizmetler</a></li>
+            <li><a href="#programlar">Programlar</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO Video Banner -->
+    <section class="hero" id="anasayfa">
+      <video autoplay muted loop playsinline class="bg-video">
+        <source src="video.mp4" type="video/mp4" />
+        Tarayıcınız video desteğini sağlamıyor.
+      </video>
+      <div class="hero-content">
+        <h1>Demir Sevdalısı Koçluk ile Gücünü Keşfet</h1>
+        <p>
+          Demir gibi güçlü olmak için kişiselleştirilmiş online koçluk, beslenme
+          programları ve fitness rehberliği ile hedeflerine ulaş.
+        </p>
+        <a href="#programlar" class="btn">Programları İncele</a>
+      </div>
+    </section>
+
+    <!-- HİZMETLER -->
+    <section class="services" id="hizmetler">
+      <div class="container">
+        <div class="section-title">
+          <h2>Hizmetlerimiz</h2>
+          <p>
+            Size özel hazırlanan çeşitli fitness çözümlerimizle hedeflerinize
+            ulaşmanıza yardımcı oluyoruz.
+          </p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div
+              class="service-img"
+              style="background-image: url('birebir.webp')"
+            ></div>
+            <div class="service-content">
+              <h3>Birebir Online Koçluk</h3>
+              <p>
+                Kişiselleştirilmiş antrenman ve beslenme programları, düzenli
+                takip ve haftalık görüşmeler.
+              </p>
+            </div>
+          </div>
+          <div class="service-card">
+            <div
+              class="service-img"
+              style="background-image: url('hulk.webp')"
+            ></div>
+            <div class="service-content">
+              <h3>Hazır Programlar</h3>
+              <p>
+                Farklı fitness seviyelerine ve hedeflere uygun hazırlanmış
+                program paketleri.
+              </p>
+            </div>
+          </div>
+          <div class="service-card">
+            <div
+              class="service-img"
+              style="background-image: url('beslenme.png')"
+            ></div>
+            <div class="service-content">
+              <h3>Beslenme Danışmanlığı</h3>
+              <p>
+                Hedeflerinize uygun kişiselleştirilmiş beslenme planları ve
+                takibi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="blog" id="blog">
+      <div class="container">
+        <div class="section-title">
+          <h2>Blog</h2>
+          <p>
+            Fitness, beslenme ve sağlıklı yaşam hakkında güncel bilgiler ve
+            ipuçları.
+          </p>
+        </div>
+        <div class="blog-grid">
+          <div class="blog-card">
+            <div
+              class="blog-img"
+              style="background-image: url('mahmut.png')"
+            ></div>
+            <div class="blog-content">
+              <h3>Fitness'a Yeni Başlayanlar İçin 10 İpucu</h3>
+              <div class="blog-meta">12 Ekim 2023</div>
+              <p>
+                Fitness yolculuğuna yeni başlayanlar için önemli tavsiyeler ve
+                dikkat edilmesi gerekenler.
+              </p>
+              <a href="#" class="read-more">Devamını Oku →</a>
+            </div>
+          </div>
+          <div class="blog-card">
+            <div
+              class="blog-img"
+              style="background-image: url('form.png')"
+            ></div>
+            <div class="blog-content">
+              <h3>Kas Gelişiminde Doğru Beslenme</h3>
+              <div class="blog-meta">5 Ekim 2023</div>
+              <p>
+                Kas gelişimini maksimuma çıkarmak için beslenme önerileri ve
+                supplement kullanımı.
+              </p>
+              <a href="#" class="read-more">Devamını Oku →</a>
+            </div>
+          </div>
+          <div class="blog-card">
+            <div
+              class="blog-img"
+              style="background-image: url('agir.png')"
+            ></div>
+            <div class="blog-content">
+              <h3>
+                Kadınlar Ağırlık Kaldırırsa Hulk’a mı Dönüşür? (Spoiler: Hayır!)
+              </h3>
+              <div class="blog-meta">28 Eylül 2023</div>
+              <p>
+                Kadın vücudunun biyolojisi, erkeklerinkinden farklıdır.
+                Testosteron seviyeleri çok daha düşük olduğu için, kadınların
+                aşırı hacimli kaslar yapması neredeyse imkansızdır. Ağırlık
+                antrenmanı, onları “iri” yapmak yerine; sıkı, güçlü ve inanılmaz
+                ölçüde özgüvenli bir hale getirir. Kaslar, yağdan daha yoğundur
+                ve daha az yer kaplar. Yani ağırlık kaldıran bir kadın, kilo
+                alsa bile daha dar ve fit bir görünüme kavuşur.
+              </p>
+              <a href="#" class="read-more">Devamını Oku →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <h2>Hedeflerinize Ulaşmaya Hazır Mısınız?</h2>
+        <p>
+          Şimdi başlayın ve fitness yolculuğunuzda profesyonel rehberlikle fark
+          yaratın.
+        </p>
+        <a href="#iletisim" class="btn">Ücretsiz Danışmanlık Al</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Demir Sevdalısı</h3>
+            <p>
+              Fitness hedeflerinize ulaşmanız için online koçluk ve
+              kişiselleştirilmiş programlar sunuyoruz.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Hızlı Bağlantılar</h3>
+            <a href="#anasayfa">Anasayfa</a>
+            <a href="#hizmetler">Hizmetler</a>
+            <a href="#programlar">Programlar</a>
+            <a href="#blog">Blog</a>
+            <a href="#iletisim">İletişim</a>
+          </div>
+          <div class="footer-section">
+            <h3>İletişim</h3>
+            <p>Email: info@demirsevdalisi.com</p>
+            <p>Telefon: +90 555 123 45 67</p>
+            <div class="social-links">
+              <a href="#">Instagram</a>
+              <a href="#">YouTube</a>
+              <a href="#">Twitter</a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 Demir Sevdalısı. Tüm hakları saklıdır.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
